@@ -1,0 +1,8 @@
+Ce que la couche dit vraiment :
+La pose portee par la couche de projection dit D'OU L'IMAGE A ETE VUE : c'est la pose des vues employees au moment du rendu. Elle ne dit pas ou est la tete maintenant. Entre le calcul des matrices et la soumission, la tete a bouge ; la couche garde la memoire du point de vue qui a servi a dessiner les pixels.
+
+Ce que le compositeur en fait :
+Le compositeur compare la pose portee par la couche avec la pose de la tete au moment de l'affichage, et recale l'image de la difference : correction = tete a l'affichage - pose de la couche. Si la couche porte la pose du rendu, la correction est exactement ce dont la tete a bouge depuis, et la scene reste en place, comme dans rendu.png.
+
+Pourquoi la pose fraiche ne corrige rien :
+Redemander les vues juste avant de soumettre ne change pas l'image : les pixels ont toujours ete dessines depuis l'ancienne pose. On leur colle seulement une etiquette plus recente. Le compositeur voit alors une pose de couche presque egale a la tete a l'affichage, calcule une correction presque nulle et n'applique pas le recalage dont l'image avait besoin. La scene reste decalee de tout ce dont la tete a bouge pendant le rendu, comme dans fraiche.png. La pose fraiche repond a "ou est la tete" alors que le compositeur a besoin de savoir "d'ou l'image a ete vue" ; la mettre dans la couche masque l'ecart au lieu de le corriger.

@@ -1,0 +1,5 @@
+Pourquoi la trame 5 reprend sur l'image 2 :
+L'index de l'anneau n'avance que lorsqu'une image est reellement empruntee, c'est-a-dire quand on dessine. Les trames 1 et 2 ont pris les images 0 et 1, et l'index est alors passe a 2. Les trames 3 et 4 n'ont rien dessine : elles n'ont rien emprunte, donc l'index n'a pas bouge. La trame 5 reprend donc exactement la ou on s'etait arrete, sur l'image 2, et non sur l'image 4 comme si l'anneau avait avance a chaque trame. Les trames sautees ne consomment aucune image.
+
+Pourquoi on finit une trame sans rien dessiner :
+Le systeme compte les gestes : il attend une fin de trame pour chaque debut de trame, et il regle son rythme dessus. Une trame commencee et jamais terminee le laisse en attente, et la boucle se bloque a l'attente suivante. Quand le casque est pose, on n'a rien a dessiner et on soumet zero couche, mais la trame a quand meme ete commencee : il faut donc l'achever, avec zero couche. La fin de trame est appelee a chaque tour, en dehors du test de rendu, ce qui explique FINS 6 pour six trames alors que seules quatre sont rendues.

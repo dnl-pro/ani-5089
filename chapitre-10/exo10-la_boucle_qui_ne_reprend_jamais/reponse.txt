@@ -1,0 +1,8 @@
+Ou la boucle s'est arretee :
+Elle s'est arretee a l'attente de trame (Attendre) de la trame 7. A la trame 6, shouldRender etait faux : on avait attendu et commence la trame, mais la fin de trame etait a l'interieur du test de rendu, donc elle n'a pas ete appelee. La trame 6 est restee ouverte. A la trame 7, l'attente a ete refusee : un debut sans fin laisse le systeme en attente. Le journal le montre : fin vaut 0 a la trame 6, puis debut vaut 0 a partir de la trame 7, et plus rien n'avance. Meme quand shouldRender repasse a vrai a la trame 11, la boucle ne reprend pas : l'ecran reste fige sur la derniere couche recue, celle de la trame 5 (avant.png).
+
+Pourquoi aucun message n'est apparu :
+Parce qu'il n'y a pas d'erreur au sens propre. Sauter la fin de trame ne coute rien sur le moment : aucun appel n'a echoue, aucun code d'erreur n'a ete renvoye, rien n'a plante. Le systeme attend simplement la fin qu'on ne lui donne pas, et le compositeur continue d'afficher la derniere couche, ce qui ressemble a une image normale. La faute est un oubli, pas un geste incorrect : un appel qui n'a pas eu lieu ne peut pas signaler qu'il manque.
+
+Ce que je fais maintenant a chaque trame :
+J'appelle la fin de trame a chaque tour de boucle, en dehors du test de rendu. Les six gestes se suivent dans l'ordre, toujours : pomper les evenements, attendre, commencer, synchroniser les actions, dessiner seulement si shouldRender est vrai, puis finir. Quand le casque est pose, je ne dessine pas et je soumets zero couche, mais je finis quand meme la trame. Dans apres.png, la boucle reprend a la trame 11 et l'image affichee est celle de la trame 20.
