@@ -1,0 +1,17 @@
+Fichier lu : NkContextDesc.h (NKRHI/Core/NkContextDesc.h, 438 lignes, 385 non vides)
+
+Ma question :
+Avec un vrai casque, c'est le runtime qui impose la carte graphique. Ce descripteur permet-il de la lui laisser choisir, et a quel moment ? Autrement dit : ou, dans ce fichier, passe l'ordre "le casque d'abord, la carte ensuite" ?
+
+Le chemin que j'ai suivi :
+1. Je pars de NkContextDesc, la structure centrale (ligne 344). Elle contient un membre vulkan de type NkVulkanDesc (ligne 347). Le casque passe par Vulkan, donc je vais la.
+2. Dans NkVulkanDesc, je cherche ce qui concerne la carte graphique. Je trouve un groupe de champs sous le titre "XR" (lignes 83 a 91) : un pointeur de fonction pickPhysicalDevice, qui prend l'instance Vulkan et un pointeur utilisateur et rend un pointeur, et le pointeur utilisateur pickPhysicalDeviceUser. Les deux valent nullptr par defaut.
+3. Je lis le commentaire qui les accompagne. Un runtime OpenXR impose la carte pour une instance Vulkan donnee. Le crochet est appele apres la creation de l'instance et avant la selection de la carte. S'il rend un pointeur non nul, la selection est restreinte a cette carte. Les verifications de files d'attente et d'extensions s'appliquent toujours.
+4. Je note le type : void* et non VkPhysicalDevice. Le commentaire donne la raison : l'en-tete est public et ne doit pas dependre de Vulkan.
+5. Je regarde les autres champs qui pourraient entrer en jeu. extraInstanceExt et extraDeviceExt (lignes 79 a 82) permettent d'ajouter des extensions : c'est mon hypothese que c'est par la que le runtime impose les siennes, le fichier ne le dit pas. Du cote du choix de la carte, NkGpuSelectionDesc (preference, indice d'adaptateur, fabricant) et preferredAdapterIndex disent ce que l'application prefere quand personne ne lui impose rien.
+
+Ce que j'en conclus :
+Oui, le descripteur permet de laisser le runtime decider : c'est le seul endroit du fichier ou une autre partie du systeme peut reprendre la main sur le choix de la carte, et il est prevu pour ca. L'ordre du chapitre se lit dans le commentaire : instance d'abord, crochet ensuite, selection de la carte en dernier. Le casque dicte, la carte execute.
+
+Ce que ce fichier ne me dit pas, et que je n'ai donc pas verifie :
+Quelle valeur l'emporte quand le crochet rend une carte qui ne convient pas aux preferences de NkGpuSelectionDesc, et ce que fait le moteur si la carte imposee n'a pas les files d'attente demandees. Ce comportement est dans l'implementation du device Vulkan, pas dans ce descripteur. Je n'ai pas lu ce fichier-la.

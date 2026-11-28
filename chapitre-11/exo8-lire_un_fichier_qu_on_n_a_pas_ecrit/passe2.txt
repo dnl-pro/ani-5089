@@ -1,0 +1,28 @@
+Fichier lu : NkContextDesc.h (NKRHI/Core/NkContextDesc.h, 438 lignes, 385 non vides)
+
+Ce que ce fichier expose :
+Le fichier depend d'un seul autre fichier du moteur, NKRHI/Core/NkGraphicsApi.h, qui donne l'enumeration des API graphiques. Tout le reste est declare ici, dans l'espace de noms nkentseu. Voici la frontiere, sans l'implementation.
+
+La piece centrale : NkContextDesc.
+- un champ api (valeur par defaut : aucune API) qui dit quel backend on veut ;
+- un sous-descripteur par backend : opengl, vulkan, dx11, dx12, metal, software ;
+- un descripteur d'activation du calcul (compute) et un descripteur de choix de carte (gpu) ;
+- un champ swapchainFormat, commun a tous les backends ;
+- une methode : IsComputeEnabledForApi(api), qui dit si le calcul est actif pour un backend donne ;
+- sept fabriques statiques : MakeOpenGL, MakeOpenGLES, MakeVulkan, MakeDirectX11, MakeDirectX12, MakeMetal, MakeSoftware.
+
+Les sous-descripteurs et leurs types associes :
+- NkVulkanDesc (nom d'application, versions, validation, vsync, nombre d'images du swapchain, MSAA, extensions supplementaires d'instance et de device, et un crochet pour imposer la carte graphique) ;
+- NkDirectX11Desc et NkDirectX12Desc (debogage, vsync, tailles de tas pour DX12, adaptateur prefere) ;
+- NkMetalDesc (couche Metal et device fournis par l'appelant) ;
+- NkSoftwareDesc (threads, SSE, format de pixel) ;
+- NkOpenGLDesc, avec ses types : NkGLProfile, NkGLContextFlags (et ses fonctions operator| et HasFlag), NkGLSwapInterval, NkGLXHints, NkEGLHints, NkOpenGLRuntimeOptions, et trois fabriques : Desktop46, Desktop33, ES32 ;
+- NkGpuSelectionDesc, avec NkGpuPreference et NkGpuVendor ;
+- NkSwapchainFormat (six formats) et la fonction NkSwapchainFormatIsSrgb ;
+- sous Windows seulement : NkPFDFlags, NkPFDPixelType et NkWGLFallbackPixelFormat (quatre fabriques : Minimal, Standard, HighPrecision, SingleBuffer). Sur les autres systemes, le fichier declare une version vide de NkWGLFallbackPixelFormat pour que le code qui l'utilise compile quand meme.
+
+Ce que le fichier n'expose pas :
+Aucune fonction ne cree de device, de swapchain ou de contexte. Le fichier ne contient pas non plus de variable d'environnement : chaque reglage est un champ, donc modifiable par le code. C'est exactement le principe du chapitre.
+
+Ce que cette frontiere dit :
+Le choix du backend est une donnee (le champ api), pas une branche de code : les sept fabriques ne font que remplir ce champ et le sous-descripteur correspondant. La seule fonction qui regarde le backend, IsComputeEnabledForApi, est un tri dans le descripteur lui-meme, pas dans une boucle de rendu.

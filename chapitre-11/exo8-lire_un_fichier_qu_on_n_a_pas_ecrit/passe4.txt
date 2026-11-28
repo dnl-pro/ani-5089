@@ -1,0 +1,13 @@
+Fichier lu : NkContextDesc.h (NKRHI/Core/NkContextDesc.h, 438 lignes, 385 non vides)
+
+Decision 1 : la validation Vulkan est desactivee par defaut (lignes 61 a 67).
+Le commentaire explique que la couche de validation est un outil de developpement, et que l'activer par defaut peut faire planter selon l'environnement : un msvcp140.dll incompatible, charge depuis le PATH par un autre logiciel, provoque un plantage dans la creation de l'instance Vulkan. Les applications qui veulent la validation mettent explicitement validationLayers et debugMessenger a vrai.
+Ce que cette decision evite : qu'une application tourne sur ma machine et plante des le demarrage sur celle d'un autre, pour une raison qui n'a rien a voir avec son code, et sans message utile. Le cout accepte est que le developpeur doit penser a l'allumer pour voir ses erreurs. C'est un raccourci assume : la cause est nommee, la regle est bornee, le moyen de la changer est un champ.
+
+Decision 2 : l'imposition de la carte graphique par un crochet de type void* (lignes 83 a 91).
+Au lieu de recevoir une carte toute faite, le descripteur recoit une fonction que le moteur appelle apres la creation de l'instance. Le type est void* et pas VkPhysicalDevice, parce que l'en-tete est public et ne doit pas dependre de Vulkan.
+Ce que cette decision evite : deux choses. D'abord que le moteur choisisse une carte que le runtime du casque ne peut pas utiliser, ce qui donne un echec plus loin sans rapport apparent. Ensuite qu'un fichier public tire tout Vulkan dans le code de ceux qui ne s'en servent pas. Comme les verifications de files d'attente et d'extensions s'appliquent toujours, le crochet restreint le choix sans le rendre aveugle.
+
+Decision 3 : un seul champ de format de swapchain pour tous les backends (lignes 355 a 360 et 13 a 29).
+Le commentaire dit "une seule source de verite", honoree par tous les backends, et que ce champ remplace les anciens champs par API (vulkan.srgbSwapchain, opengl.srgbFramebuffer, metal.srgb), qui ne sont plus lus. C'est une enumeration plutot qu'un booleen, pour pouvoir ajouter le HDR et le 10 bits.
+Ce que cette decision evite : qu'un meme programme affiche des couleurs differentes selon le backend, parce que chaque API avait son propre reglage gamma et que personne ne les avait alignes. Elle evite aussi de casser tous les appelants le jour ou un nouveau format arrive, ce qu'un booleen aurait force. Le cout est annonce dans le meme commentaire : tant que le cablage n'est pas fini, les formats HDR retombent sur BGRA8_UNORM. Ce repli est donc ecrit, pas cache.

@@ -1,0 +1,10 @@
+Fichier lu : NkContextDesc.h (NKRHI/Core/NkContextDesc.h, 438 lignes, 385 non vides)
+
+Ce que l'en-tete annonce :
+L'en-tete tient en une seule ligne : "Descripteur unifie de creation/configuration de device RHI". Il annonce donc ce que le fichier est (un seul descripteur, pour creer et configurer un device graphique, quel que soit le backend) et rien d'autre. Il ne dit ni ce que le fichier ne fait pas, ni comment il se comporte quand un backend ne sait pas faire ce qu'on lui demande. Le fichier ne contient d'ailleurs aucune fonction qui cree quoi que ce soit : ce sont des donnees (champs avec valeurs par defaut) et quelques petites fonctions pour lire ou remplir ces donnees.
+
+Ce que le fichier avoue ailleurs, sans le mettre en tete :
+Les aveux sont disperses dans le corps, a trois endroits. Premier endroit, le commentaire du format de swapchain : seuls BGRA8 en UNORM et en SRGB sont completement cables, et les autres formats (RGB10A2, RGBA16F, RGBA8) "tombent en fallback" sur BGRA8_UNORM. Deuxieme endroit, le tas de descripteurs de DirectX 12 : l'allocateur ne libere jamais ses emplacements, donc on prend un tas tres large (65536) et la note dit "a terme : free-list". Troisieme endroit, la validation Vulkan, desactivee par defaut a cause d'un crash observe sur certaines machines.
+
+Ce que je retiens de cette premiere passe :
+Selon le critere du chapitre, cet en-tete n'est pas honnete au sens fort : il n'annonce pas ce qui manque. Le fichier n'est pas faux pour autant, car chaque limite connue est ecrite la ou elle s'applique, au plus pres du champ concerne. Mais un lecteur qui s'arrete a la premiere ligne croirait que tous les formats de swapchain marchent partout, et ce n'est pas le cas.

@@ -1,0 +1,13 @@
+diff --git a/exo9-le_champ_qui_decide/fabrique.cpp b/essai_casque/fabrique.cpp
+index a58deab..4145082 100644
+--- a/exo9-le_champ_qui_decide/fabrique.cpp
++++ b/essai_casque/fabrique.cpp
+@@ -72,7 +72,7 @@ namespace {
+ 	// La seule ligne qui change d'un backend a l'autre.
+ 	SessionDesc ConfigurerLaSession() {
+ 		SessionDesc d;
+-		d.backend = Backend::Simulateur; // CHAMP_BACKEND
++		d.backend = Backend::Casque; // CHAMP_BACKEND
+ 		return d;
+ 	}
+ 
