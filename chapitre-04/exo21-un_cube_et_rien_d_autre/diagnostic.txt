@@ -1,35 +1,21 @@
-﻿Exercice : exo21-un_cube_et_rien_d_autre
-
-Fichier source : cube.cpp
-
-OBJECTIF
-Afficher un seul cube 3D, avec une caméra placée à hauteur d'œil
-et une lumière directionnelle déclarée dans le contexte de scène.
-
-SOUS-SYSTEMES
-- NKRenderer / NkRender3D : soumission et rendu 3D.
-- NkMeshSystem : primitive cube intégrée, récupérée par GetCube().
-- NkSceneContext : caméra et liste des lumières.
-- NkCamera3D : position, cible, vecteur vertical et projection perspective.
-
-DIAGNOSTIC 1 — INITIALISATION
-Si aucun cube n'apparaît, vérifier que le device et le renderer sont
-initialisés et valides, et que la boucle de rendu appelle BeginFrame()
-avant d'enregistrer les commandes de dessin.
-
-DIAGNOSTIC 2 — SOUMISSION ET PRESENTATION
-Si la scène est vide, vérifier que BeginScene(scene), Submit(draw),
-Flush(commandBuffer), EndFrame() et Present() sont exécutés dans l'ordre
-attendu par le backend.
-
-CAUSES POSSIBLES
-- Device ou renderer non initialisé.
-- Command buffer invalide ou frame non commencée.
-- Primitive cube non récupérée ou draw call non soumis.
-- Contexte de scène non transmis au rendu 3D.
-- Frame non présentée après l'enregistrement des commandes.
-
-LIMITATION
-Le présent fichier décrit les données de scène et la soumission du cube.
-Le démarrage complet de la fenêtre et du backend doit suivre l'exemple
-d'application fourni avec la version du kit R3D utilisée.
+Lines:
+			const NkVec3f avant = { cd.target.x - cd.position.x, cd.target.y - cd.position.y,
+									cd.target.z - cd.position.z };
+			const float32 longueur =
+				std::sqrt(avant.x * avant.x + avant.y * avant.y + avant.z * avant.z);
+			// deux metres devant la camera, le long de son axe de visee
+			const NkVec3f centre = { cd.position.x + avant.x / longueur * 2.0f,
+									 cd.position.y + avant.y / longueur * 2.0f,
+									 cd.position.z + avant.z / longueur * 2.0f };
+			const float32 cote = 1.0f;
+			NkDrawCall3D dc;
+			dc.mesh = renderer->GetMeshSystem()->GetCube();
+			dc.transform = NkMat4f::Translate(centre) * NkMat4f::Scale({ cote, cote, cote });
+			dc.aabb = { { centre.x - cote * 0.5f, centre.y - cote * 0.5f, centre.z - cote * 0.5f }, { centre.x + cote * 0.5f, centre.y + cote * 0.5f, centre.z + cote * 0.5f } };
+			dc.tint = { 1.f, 1.f, 1.f };
+			dc.metallic = 0.f;
+			dc.roughness = 0.5f;
+			r3d->Submit(dc);
+Cause:
+Zero scale. In the line dc.transform = NkMat4f::Translate(centre) * NkMat4f::Scale({ cote, cote, cote }); the scale factors are what give the cube its size. If they are 0, the cube collapses to a single point and covers no pixel, so the frame shows only the background colour and the cube is never visible, even though the mesh is submitted, the camera looks at it and the light is on.
+Found by fault injection: I built a copy of cube.cpp with Scale({ 0.f, 0.f, 0.f }) and ran it: the image shows only the empty background frame, no cube. The normal build with Scale({ cote, cote, cote }) and cote = 1.0f shows the cube. I first tried leaving the dc.aabb line unset (commented out): the cube stayed visible in that image, so this engine does not drop the object for an unset bounding box and I do not retain it as the cause.

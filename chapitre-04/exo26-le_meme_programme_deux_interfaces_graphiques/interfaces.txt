@@ -1,5 +1,7 @@
-﻿Première : Software (NK_GFX_API_SOFTWARE) — temps moyen sur 400 images à mesurer après initialisation et chauffe, ou refus suivi du message réel.
-
-Seconde : OpenGL (NK_GFX_API_OPENGL) — temps moyen sur 400 images à mesurer après initialisation et chauffe, ou refus suivi du message réel.
-
-Différences : à compléter après comparaison des captures premiere.png et seconde.png. Décrire les différences réellement observées dans la salle, notamment l'éclairage, les ombres, les contours ou les détails visibles.
+First: Software, 457.646 ms
+Second: Vulkan, 49.602 ms
+Differences:
+Meme piece, meme camera, meme soleil, meme programme ; seule l'interface change (premiere.png = Software, seconde.png = Vulkan). Le rendu logiciel met environ 9 fois plus de temps par trame que Vulkan (457.646 ms contre 49.602 ms).
+Couleurs : sur premiere.png, le cube de gauche est orange et celui de droite bleu-violet, le sol est bleu clair et les murs sont gris-bleu. Sur seconde.png, le cube de gauche est bleu, celui de droite rouge, le sol brun clair et les murs gris-beige. Le rouge et le bleu sont echanges, comme si les canaux rouge et bleu etaient inverses dans l'image du rendu logiciel ; la scene demande un cube rouge et un cube bleu, donc seule seconde.png est fidele.
+Ombres et profondeur : sur seconde.png, les murs ont des degrades doux et un noir diffus dans l'angle du fond et au pied des murs, et le sol a une ligne de lame visible en bas de l'image. Sur premiere.png, ces assombrissements et cette ligne n'existent pas : les murs et le sol sont des aplats uniformes. L'ombre de la table sur le sol existe sur les deux images et est au meme endroit, mais sur premiere.png son bord est en marches d'escalier nettes et sa teinte est un gris-bleu uni, alors que sur seconde.png le bord est plus lisse et la teinte brune.
+Defauts de trace : sur premiere.png, de petits points isoles apparaissent le long de la jonction sol-mur a gauche et a droite et sur le bord du plateau ; ils n'existent pas sur seconde.png.

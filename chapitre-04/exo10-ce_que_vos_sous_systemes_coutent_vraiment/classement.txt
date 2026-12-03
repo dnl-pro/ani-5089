@@ -1,6 +1,9 @@
-# Classement d'exemple — surcoût calculé par rapport au rendu 3D seul (6200 us).
-1. Rendu 2D : 900 us (7100 - 6200)
-2. Système de matériaux : 700 us (6800 - 6200)
-3. Système de maillages : 300 us (6500 - 6200)
-4. Bibliothèque de shaders : 200 us (6400 - 6200)
-5. Rendu 2D + système de matériaux : 1700 us (7900 - 6200)
+Du plus cher au moins cher, cout ajoute au rendu 3D seul (RENDER3D : 54076 us). Chaque mesure : moyenne de 400 images, une seule serie par sous-systeme.
+1. POST_PROCESS : +4584 us (+8.5 %)
+2. VFX : +613 us (+1.1 %)
+3. SIMULATION : +525 us (+1.0 %)
+4. ANIMATION : +343 us (+0.6 %)
+5. SHADOW : +336 us (+0.6 %)
+6. RENDER2D : -1 us (0.0 %)
+7. GPU_CULLING : -123 us (-0.2 %)
+Lecture : seul POST_PROCESS depasse nettement le bruit de mesure. GPU_CULLING sort 123 us plus rapide que la base, ce qui est impossible a expliquer par un gain reel de ce sous-systeme sur cette salle : c'est l'ordre de grandeur du bruit. Les ecarts de VFX, SIMULATION, ANIMATION et SHADOW (moins de 1.2 %) ne se distinguent donc pas de facon fiable les uns des autres.
