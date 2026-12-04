@@ -1,0 +1,8 @@
+Ce qui etait double :
+La mise a jour de la scene (le deplacement du cube avec le pas de temps de 13888 us) etait placee dans la boucle des yeux. Elle s'executait donc deux fois par trame (scene : 2 sur les 20 lignes de avant.txt), et le cube avait parcouru 555 milliemes d'unite a la trame 20 au lieu de 277, soit deux fois trop vite. Seul le rendu depend de l'oeil et doit etre fait deux fois.
+
+Ce que la correction a rendu :
+La scene est mise a jour une seule fois par trame (scene : 1 sur les 20 lignes de apres.txt) et le cube est a 277 milliemes d'unite a la trame 20, la valeur attendue (environ 13,9 par trame). Le rendu tourne toujours deux fois, une par oeil. Le temps CPU (environ 1 a 2 ms) et le temps GPU (temps d'image, environ 80 a 100 ms, aucun compteur GPU valide) ne permettent pas de distinguer les deux versions : la mise a jour est tres peu couteuse, la faute se lit dans scene et dans position, pas dans les temps.
+
+Comment je l'ai vu sans mesurer :
+Sur avant.png, a la trame 20, le cube est passe au-dela du trait vert pose sur la table, qui marque l'endroit ou il doit se trouver a la trame 20 ; avec la correction il s'arrete sur ce trait. Il suffit de regarder ou le cube se trouve par rapport au trait pour voir qu'il va deux fois trop vite.
