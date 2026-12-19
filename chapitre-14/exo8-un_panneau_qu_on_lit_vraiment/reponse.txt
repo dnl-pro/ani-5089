@@ -1,0 +1,8 @@
+Ma hauteur de lettre :
+Je l'ai calculee dans le code avec la regle du chapitre : distance de reference divisee par 57. Je prends 1500 mm, le bon defaut du chapitre : 1500 / 57 = 26 mm (division entiere). Cette hauteur est calculee une seule fois puis gardee pour les trois captures : seule la camera de l'oeil gauche change de distance (750, 1500 et 3000 mm), le panneau ne bouge pas. Avec 21 pixels par degre, la meme lettre de 26 mm occupe 197 centiemes de degre a 750 mm (environ 41 pixels de haut), 98 a 1500 mm (environ 20 pixels) et 49 a 3000 mm (environ 10 pixels).
+
+A quelle distance ca cesse d'etre lisible :
+A 750 mm le texte se lit sans effort. A 1500 mm il est tout juste lisible : la lettre fait environ 20 pixels, exactement le seuil du chapitre. A 3000 mm la lettre ne fait plus qu'environ 10 pixels : on devine le texte au lieu de le lire, c'est la que ca cesse d'etre lisible. Pour lire a 3 metres il aurait fallu des lettres de 52 mm (3000 / 57), soit le double, donc un panneau deux fois plus large.
+
+Ce que j'ai supprime du texte :
+Mon premier texte etait une phrase complete d'environ 130 caracteres, du type "Le poste numero 12 de la salle est en panne : son ecran reste noir au demarrage". Un panneau de casque en affiche cent au plus, et chaque caractere ajoute de la largeur a une lettre qu'il faut garder grande. J'ai supprime les mots d'habillage (le, de la salle, est, son, reste, au demarrage) et garde l'information utile : le numero du poste et la nature de la panne. Il reste "POSTE 12 EN PANNE : ECRAN NOIR", 30 caracteres.

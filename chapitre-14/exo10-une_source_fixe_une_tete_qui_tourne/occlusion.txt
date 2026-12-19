@@ -1,0 +1,9 @@
+position : 1, bloques : 0, occlusion : 0, volume : 1000
+position : 2, bloques : 1, occlusion : 333, volume : 667
+position : 3, bloques : 1, occlusion : 333, volume : 667
+position : 4, bloques : 3, occlusion : 1000, volume : 0
+position : 5, bloques : 3, occlusion : 1000, volume : 0
+position : 6, bloques : 3, occlusion : 1000, volume : 0
+position : 7, bloques : 2, occlusion : 666, volume : 334
+position : 8, bloques : 2, occlusion : 666, volume : 334
+position : 9, bloques : 0, occlusion : 0, volume : 1000
